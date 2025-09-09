@@ -1,0 +1,120 @@
+/* секция и контейнер: ширина как ты просил — calc(100% - 30px) */
+.mrdm {
+  color: #fff;
+}
+.mrdm__container {
+  width: calc(100% - 30px);
+  margin: 0 auto 100px;
+}
+
+/* заголовок */
+.mrdm__title {
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 120%;
+  letter-spacing: 0.02em;
+  margin: 80px 0 40px;
+  text-align: center;
+}
+
+/* лента: каждый пункт — собственная мини-сетка */
+.mrdm__timeline {
+  display: grid;
+  row-gap: 28px;
+}
+
+/* блок = круг + текст; плюс отдельная строка-стрелка снизу */
+.mrdm__block {
+  display: grid;
+  grid-template-columns: 120px 1fr; /* слева под круг 100×100 */
+  grid-template-rows: 100px auto; /* 1-я строка — круг, 2-я — стрелка */
+  grid-template-areas:
+    "circle body"
+    "arrow  body";
+  column-gap: 0;
+  row-gap: 12px; /* отступ между кругом и стрелкой */
+  align-items: start;
+  position: relative;
+}
+
+/* круг слева 100×100 */
+.mrdm__circle {
+  grid-area: circle;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #012956 0%, #011935 100%);
+  box-shadow: inset 0 0 0 1px rgba(39, 148, 212, 0.6),
+    0 0 40px rgba(39, 148, 212, 0.35);
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+.mrdm__circle > img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(39, 148, 212, 0.35));
+}
+
+/* правая колонка с текстами */
+.mrdm__body {
+  grid-area: body;
+}
+.mrdm__period {
+  margin: 0 0 6px 20px;
+  font: 500 18px/150% Inter, sans-serif;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #2794d4 0%, #79ceff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-align: left;
+}
+.mrdm__stage {
+  margin: 0 0 12px 20px;
+  font: 400 18px/150% Inter, sans-serif;
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+.mrdm__list {
+  margin: 0;
+  padding-left: 50px;
+  display: grid;
+  gap: 10px;
+  font: 300 14px/150% Inter, sans-serif;
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+
+/* насколько сильно «подтягиваем» следующий круг к стрелке */
+.mrdm {
+  --join-overlap: 84px; /* под дизайн обычно 80–90px; при необходимости подстрой */
+}
+
+/* между строками таймлайна зазор убираем — всё будем управлять сами */
+.mrdm__timeline {
+  row-gap: 0;
+}
+
+/* стрелка тянется из-под круга и заканчивается перед следующим */
+.mrdm__arrow {
+  grid-area: arrow;
+  justify-self: center;
+  width: 30px;
+  height: 191px;
+  background: url("../icons/vertArrow.png") center / contain no-repeat;
+  /* чтобы аккуратно «входила» в оба круга — чуть перекроем их краями */
+  margin-top: -18px;
+  margin-bottom: -18px;
+  pointer-events: none;
+  opacity: 0.95;
+  z-index: 0;
+}
+
+/* убираем отрицательные отступы у блока — теперь стрелка сама всё соединяет */
+.mrdm__block + .mrdm__block {
+  margin-top: 0;
+}

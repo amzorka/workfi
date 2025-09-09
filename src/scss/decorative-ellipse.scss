@@ -1,0 +1,12 @@
+.deco-ell {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0; // фоновый слой
+  display: block;
+}
+
+/* Секции, где используешь эллипсы, должны иметь position: relative */
+.section--with-ellipses {
+  position: relative;
+}

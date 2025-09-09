@@ -1,0 +1,222 @@
+@use "./vars" as *;
+
+/* корневая секция */
+.about-page {
+  color: #fff;
+  position: relative;
+}
+
+/* центрирующий контейнер 1180px */
+.about-page__inner {
+  width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 486px; /* текст слева, картинка справа */
+  align-items: end;
+  column-gap: 40px;
+}
+
+/* левая колонка */
+.about-page__left {
+  max-width: 620px;
+}
+
+/* H6 — “About Us” (скрин #2) */
+.about-page__eyebrow {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-weight: 500; /* Semi Bold */
+  font-size: 18px;
+  line-height: 150%;
+  letter-spacing: 0.02em;
+  opacity: 1;
+}
+
+/* отступ между 1-м и 2-м заголовками — 30px */
+.about-page__pretitle {
+  margin: 30px 0 0;
+  font-family: "Inter", sans-serif;
+  font-weight: 700; /* Bold */
+  font-size: 32px; /* скрин #3 */
+  line-height: 120%;
+  letter-spacing: 0.02em;
+}
+
+/* отступ между 2-м и 3-м — 50px */
+.about-page__title {
+  margin: 50px 0 0;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 48px; /* скрин #4 */
+  line-height: 120%;
+  letter-spacing: 0.02em;
+}
+.about-page__title em {
+  color: #2794d4; /* бирюзовый акцент */
+  font-weight: inherit;
+}
+
+/* текст (скрин #5) — отступ сверху 30px */
+.about-page__text {
+  margin-top: 30px;
+  display: grid;
+  gap: 20px;
+  font-family: "Inter", sans-serif;
+  font-weight: 300; /* Regular */
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+/* правая колонка — картинка 486×486 прижата вправо */
+.about-page__right {
+  display: flex;
+  justify-content: flex-end;
+}
+.about-page__right img {
+  width: 486px;
+  height: 486px;
+  object-fit: cover;
+}
+
+.about-page__block {
+  margin-top: 80px; /* расстояние от предыдущего блока текста/секции */
+}
+
+.about-page__heading {
+  margin: 0 0 30px;
+  font: 700 48px/120% "Inter", sans-serif;
+  letter-spacing: 0.02em;
+  em {
+    color: #2794d4;
+    font-style: normal;
+  }
+}
+
+.about-page__list {
+  margin: 0 0 20px;
+  padding-left: 0;
+  font: 300 16px/150% "Inter", sans-serif;
+  letter-spacing: 0.02em;
+  opacity: 0.95;
+  list-style: none;
+  li {
+    margin: 3px 0;
+  }
+}
+
+/* =========================
+   About — mobile ≤768px
+   ========================= */
+@media (max-width: 768px) {
+  /* ширина контента */
+  .about-page,
+  .about-page .container,
+  .about-page__inner {
+    width: 100%;
+  }
+  .about-page .container,
+  .about-page__inner {
+    width: calc(100% - 30px);
+    margin: 0 auto;
+  }
+
+  /* первый экран: картинка под текстом */
+  .about-page__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* заодно отступ между текстом и картинкой */
+  }
+  .about-page__left {
+    order: 1;
+  }
+  .about-page__right {
+    order: 2;
+    align-self: center;
+  }
+  .about-page__right img {
+    width: 100%;
+    max-width: 486px; /* по макету картинка 486×486 */
+    height: auto;
+    display: block;
+  }
+  .about-page__pretitle {
+    font-size: 20px !important;
+    font-weight: 700;
+    line-height: 120%;
+    letter-spacing: 2%;
+    margin-bottom: 30px;
+  }
+
+  .about-page__eyebrow {
+    font-size: 14px;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  /* типографика */
+
+  .about-page__title,
+  .about-block__title,
+  .about__title,
+  .about-page h1,
+  .about-page h2 {
+    font-size: 40px;
+    line-height: 120%;
+    letter-spacing: 0.02em;
+    font-weight: 700;
+    margin: 0; /* обнуляем, ниже зададим отступы явно */
+  }
+
+  /* текстовые блоки */
+  .about-page__text,
+  .about-block__text,
+  .about__text {
+    font: 300 16px/150% "Inter", sans-serif;
+    letter-spacing: 0.02em;
+    margin-top: 20px; /* расстояние от заголовка до текста */
+    gap: 0;
+  }
+  /* абзацы внутри текстового блока */
+  .about-page__text p + p,
+  .about-block__text p + p,
+  .about__text p + p {
+    margin-top: 12px;
+  }
+
+  /* вертикальный ритм: 80px между всеми секциями About
+       (покрываем распространённые варианты разметки) */
+  .about-page__section + .about-page__section,
+  .about-block + .about-block,
+  .about-page
+    :where(section, .about-section, .about-block, .about-page__stack > *)
+    + :where(section, .about-section, .about-block, .about-page__stack > *) {
+    margin-top: 80px;
+  }
+
+  /* нижний разделитель перед футером */
+  .about-page__divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    width: 100%;
+    margin: 70px auto 70px; /* 80px от последней секции до полосы */
+    border: 0;
+  }
+
+  .about-page__text ul,
+  .about-page__text ol,
+  .about-block__text ul,
+  .about-block__text ol,
+  .about__text ul,
+  .about__text ol,
+  .about-page__list li {
+    list-style: none; /* убираем маркеры */
+    margin: 0; /* убираем стандартные внешние отступы */
+    padding: 0; /* убираем отступ слева */
+  }
+
+  .about-page__list {
+    padding-left: 0;
+  }
+}

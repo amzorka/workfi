@@ -1,0 +1,107 @@
+@use "./vars" as *;
+
+.site-header {
+  background: transparent;
+  top: 0;
+  z-index: 20;
+}
+
+.header__inner {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  img {
+    width: 79px;
+    height: 26px;
+    display: block;
+    object-fit: contain;
+  }
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 40px; // расстояние между ссылками
+}
+
+.header__link {
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+
+  display: inline-block;
+  cursor: pointer;
+
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 150%;
+  letter-spacing: 0.02em; // 2%
+  transition: opacity 0.2s ease;
+
+  &.active {
+    color: #fff;
+  }
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.header__cta {
+  width: 150px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 150%;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: #fff;
+  background: $btn-grad;
+  transition: box-shadow 0.6s ease-in-out;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: $btn-grad-hover;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out; // плавность
+    z-index: -1;
+  }
+
+  &:hover {
+    transition: opacity 0.5s ease-in-out; // плавность
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 14px 0;
+  }
+  .header__nav,
+  .header__cta,
+  .header .btn,
+  .header__right {
+    display: none !important;
+  }
+  .header__logo {
+    display: block;
+  }
+}

@@ -1,0 +1,106 @@
+/* src/scss/MobileFooter.scss */
+/* моб. футер — предназначен только для ≤768px, подключается условно */
+
+.mfooter {
+  padding: 0 0 34px;
+  background: #0b1622; // твой фон
+  color: #fff;
+}
+
+.mfooter__wrap {
+  width: calc(100% - 30px);
+  margin: 0 auto;
+  display: grid;
+  row-gap: 28px;
+}
+
+/* навигация */
+.mfooter__nav {
+  display: grid;
+  row-gap: 30px;
+}
+.mfooter__link {
+  display: block;
+  font: 300 14px/140% Inter, sans-serif;
+  letter-spacing: 0.02em;
+  color: #e1e8f0;
+  text-decoration: none;
+}
+.mfooter__link:active {
+  opacity: 0.85;
+}
+
+.mfooter__hr {
+  height: 1px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 6px 0 2px;
+}
+
+/* дисклеймер */
+.mfooter__disc {
+  width: calc(100% - 30px);
+  font: 300 12px/150% Inter, sans-serif;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+/* подписка */
+.mfooter__sub {
+  display: grid;
+  row-gap: 14px;
+}
+.mfooter__title {
+  margin: 0;
+  font: 400 14px/150% Inter, sans-serif;
+}
+.mfooter__form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+}
+.mfooter__input {
+  width: 237px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #09131e;
+  color: #fff;
+  font: 300 12px/150% Inter, sans-serif;
+  outline: none;
+  opacity: 0.5;
+}
+.mfooter__input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+.mfooter__btn {
+  width: 120px;
+  height: 40px;
+  border-radius: 10px;
+  font: 500 14px/150% Inter, sans-serif;
+}
+
+.mfooter__tagline {
+  font-family: Inter, sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 150%;
+  letter-spacing: 2%;
+  margin-bottom: 15px;
+}
+
+.mfooter__copy {
+  font-family: Inter, sans-serif;
+  font-style: italic;
+  font-weight: 100;
+  font-size: 11px;
+  line-height: 150%;
+  letter-spacing: 2%;
+  opacity: 0.6;
+}
+
+.mfooter__brand {
+  margin-bottom: 15px;
+}

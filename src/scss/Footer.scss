@@ -1,0 +1,259 @@
+/* src/components/Footer.scss */
+@use "../scss/vars" as *;
+
+.footer {
+  padding: 60px 0 40px; /* комфортный вертикальный ритм */
+  background: transparent; /* фон страницы (у тебя #0B1622) */
+  position: relative; /* якорь для псевдоэлементов */
+  isolation: isolate;
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 303px 1fr 560px; /* левый блок фикс, центр растяжимый, правый фикс */
+  align-items: start;
+  column-gap: 100px; /* между левым блоком и меню — 100px по ТЗ */
+}
+
+/* Левый блок 303×74 */
+.footer__brand {
+  width: 303px;
+  min-height: 74px;
+  display: grid;
+  align-content: end;
+  align-self: flex-end;
+  row-gap: 15px; /* расстояние между элементами блока */
+}
+
+.footer__logo {
+  width: 79px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.footer__tagline {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-style: italic; /* 2-й скрин */
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 150%;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+}
+
+.footer__copy {
+  margin: 0;
+  color: #b1b1b1;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  line-height: 150%;
+  letter-spacing: 0.02em;
+  font-weight: 100;
+  opacity: 0.9;
+  font-style: italic;
+}
+
+/* Меню по центру */
+.footer__nav {
+  align-self: start;
+}
+
+.footer__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  row-gap: 30px; /* отступы между пунктами 30px */
+}
+
+.footer__list a {
+  color: #e6eef7;
+  text-decoration: none;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 150%;
+  letter-spacing: 0.02em;
+  transition: opacity 0.2s ease;
+  font-weight: 300;
+}
+.footer__list a:hover {
+  opacity: 0.8;
+}
+
+/* Правый блок */
+.footer__right {
+  margin-left: auto; /* прижать к правому краю контейнера */
+  max-width: 560px;
+  display: grid;
+  row-gap: 30px;
+}
+
+.footer__disclaimer {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 14px; /* 4-й скрин */
+  line-height: 150%;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+.footer__subscribe-title {
+  margin: 0 0 15px; /* 30px до этого текста и 15px до формы */
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 14px; /* 5-й скрин */
+  line-height: 150%;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+}
+
+/* Форма: инпут + кнопка с отступом 15px */
+.footer__form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 15px;
+}
+
+.footer__input {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #09111b; /* как на 2-м скрине к инпутам — тёмный */
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 200;
+  line-height: 150%;
+  letter-spacing: 0.02em;
+  outline: none;
+}
+.footer__input::placeholder {
+  color: #747373;
+}
+
+.footer__btn {
+  height: 40px; /* визуально близко к макету */
+  width: 150px; /* можно подогнать, если в макете иначе */
+  border-radius: 10px;
+  justify-self: end;
+}
+
+@media (max-width: 768px) {
+  /* контейнер футера */
+  .footer {
+    padding: 40px 0 34px;
+  }
+  .footer__wrap {
+    width: calc(100% - 30px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr; /* одна колонка */
+    row-gap: 28px;
+  }
+
+  /* колонка со ссылками */
+  .footer__nav {
+    display: grid;
+    row-gap: 18px;
+  }
+  .footer__link {
+    display: block;
+    padding: 8px 0; /* удобная тап-зона */
+    font: 400 22px/140% Inter, sans-serif;
+    letter-spacing: 0.02em;
+    color: #e1e8f0;
+    text-decoration: none;
+  }
+  .footer__link:active {
+    opacity: 0.8;
+  }
+
+  /* дисклеймер */
+  .footer__disclaimer {
+    font: 300 16px/150% Inter, sans-serif;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* блок подписки */
+  .footer__subscribe {
+    display: grid;
+    row-gap: 14px;
+  }
+  .footer__subtitle {
+    margin: 0 0 6px;
+    font: 600 20px/140% Inter, sans-serif;
+    color: #fff;
+  }
+  .footer__form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 12px;
+  }
+
+  .footer__input {
+    height: 50px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #0b1622;
+    color: #fff;
+    font: 400 16px/150% Inter, sans-serif;
+    outline: none;
+  }
+  .footer__input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .footer__btn {
+    min-width: 140px;
+    height: 50px;
+    border-radius: 12px;
+    font: 500 16px/150% Inter, sans-serif;
+    /* если используешь общий .btn — можешь оставить только размеры */
+  }
+
+  /* если экран уже очень узкий — кнопка под инпутом */
+  @media (max-width: 390px) {
+    .footer__form {
+      grid-template-columns: 1fr;
+      row-gap: 10px;
+    }
+    .footer__btn {
+      width: 100%;
+    }
+  }
+
+  /* нижняя плашка: логотип, слоган, копирайт */
+  .footer__bottom {
+    margin-top: 8px;
+    display: grid;
+    row-gap: 14px;
+    align-content: start;
+  }
+  .footer__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .footer__tagline {
+    font: 300 18px/150% Inter, sans-serif;
+    color: #cfe6f7;
+  }
+  .footer__copy {
+    font: 300 14px/150% Inter, sans-serif;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* тонкая разделительная линия между блоками (необязательно) */
+  .footer__hr {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 0;
+    margin: 4px 0 0;
+  }
+}
