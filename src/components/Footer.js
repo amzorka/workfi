@@ -7,6 +7,10 @@ export default function Footer() {
       <div className="container footer__inner">
         {/* Левый блок */}
         <div className="footer__brand">
+          <div className="email">
+            email:
+            <br /> info@workfi.tech
+          </div>
           <img
             src={logo}
             width="79"

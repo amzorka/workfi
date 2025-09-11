@@ -18,9 +18,6 @@ import icoGlobe from "../icons/globe.png";
 import icoFuture from "../icons/future.png";
 import MobileFooter from "../components/MobileFooter.js";
 
-import { useEffect } from "react";
-import { scrollToId } from "../utils/scrollToId.js";
-
 const items = [
   {
     period: "Q4 2025",
@@ -75,19 +72,42 @@ const items = [
   },
 ];
 
-function Home() {
-  useEffect(() => {
-    // если на страницу зашли сразу с хэшем — плавно доскроллим
-    const hash = window.location.hash?.slice(1);
-    if (hash) {
-      // даём разметке смонтироваться
-      requestAnimationFrame(() => {
-        scrollToId(hash); // offset добавишь при необходимости
-      });
-    }
-  }, []);
+// import { useEffect } from "react";
 
+// useEffect(() => {
+//   // браузер не «восстанавливает» высоту страницы
+//   if ("scrollRestoration" in history) {
+//     const prev = history.scrollRestoration;
+//     history.scrollRestoration = "manual";
+//     return () => (history.scrollRestoration = prev);
+//   }
+// }, []);
+
+// useEffect(() => {
+//   // временно убираем smooth, чтобы первый скролл не «отпружинивал»
+//   const html = document.documentElement;
+//   const prev = html.style.scrollBehavior;
+//   html.style.scrollBehavior = "auto";
+
+//   const release = () => {
+//     html.style.scrollBehavior = prev || "";
+//     window.removeEventListener("wheel", release, { passive: true });
+//     window.removeEventListener("touchstart", release, { passive: true });
+//   };
+
+//   window.addEventListener("wheel", release, { passive: true });
+//   window.addEventListener("touchstart", release, { passive: true });
+
+//   const t = setTimeout(release, 800); // запас на прогрузку
+//   return () => {
+//     clearTimeout(t);
+//     release();
+//   };
+// }, []);
+
+function Home() {
   const isMobile = useMobile();
+
   return (
     <main className="home">
       <Header />
@@ -106,7 +126,11 @@ function Home() {
             <button
               type="button"
               className="btn btn--primary"
-              onClick={() => scrollToId("presale")}
+              onClick={() =>
+                document
+                  .getElementById("presale")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }
             >
               Join Presale
             </button>
@@ -121,7 +145,6 @@ function Home() {
           </div>
         </div>
         <DecorativeEllipse size={700} top={-85} left={-190} />
-
         <DecorativeEllipse size={700} bottom={-40} right={-184} />
       </section>
 
@@ -165,13 +188,9 @@ function Home() {
         <Tokenomics />
       </section>
 
-      {/* ===== Section 4: About ===== */}
-
       <section id="about">
         <AboutUs />
       </section>
-
-      {/* ===== Roadmap ===== */}
 
       <section id="roadmap">
         {isMobile ? <MobileRoadmap items={items} /> : <Roadmap />}

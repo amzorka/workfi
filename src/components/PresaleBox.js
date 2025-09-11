@@ -16,7 +16,7 @@ function PresaleBox() {
   const [sendError, setSendError] = useState(""); // текст ошибки
 
   const WEB3FORMS_URL = "https://api.web3forms.com/submit";
-  const WEB3FORMS_KEY = "c36f2ea1-e1dc-4626-ae54-5c7ef3179394"; // ваш ключ
+  const WEB3FORMS_KEY = "e897ae76-ff34-4793-b476-f7abd713a503"; // ваш ключ
 
   // самая простая проверка TRON-адреса (T + 33 символа base58)
   const isTronAddress = (s) => /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(s.trim());

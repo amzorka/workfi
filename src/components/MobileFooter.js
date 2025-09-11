@@ -38,6 +38,11 @@ export default function MobileFooter({
           ))}
         </nav>
 
+        <div className="email">
+          email:
+          <br /> info@workfi.tech
+        </div>
+
         {/* дисклеймер */}
         <p className="mfooter__disc">
           Disclaimer: WorkFi (WRK) is a utility token and does not represent

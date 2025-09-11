@@ -2,20 +2,10 @@ import "../scss/Header.scss";
 import logo from "../icons/logo.png";
 
 function Header() {
-  // утилита плавного скролла
-  const scrollToId = (id) => {
+  const handleNavClick = (id) => {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  // обработчик клика по ссылке
-  const handleNavClick = (id) => {
-    if (window.location.pathname !== "/") {
-      window.location.assign(`/#${id}`);
-    } else {
-      scrollToId(id);
     }
   };
 
